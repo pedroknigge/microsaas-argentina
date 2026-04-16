@@ -1,0 +1,301 @@
+{
+  "common": {
+    "appName": "MiSaaS",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "confirm": "Confirm"
+  },
+  "nav": {
+    "home": "Home",
+    "pricing": "Pricing",
+    "login": "Log in",
+    "register": "Sign up",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "billing": "Billing",
+    "logout": "Log out"
+  },
+  "landing": {
+    "hero": {
+      "title": "Your SaaS, ready for Argentina",
+      "subtitle": "Launch your micro-SaaS with local payments in pesos, installments via MercadoPago, and everything you need for the LatAm market.",
+      "cta": "Start for free",
+      "secondaryCta": "See pricing"
+    },
+    "features": {
+      "title": "Everything you need",
+      "payments": {
+        "title": "ARS Payments",
+        "description": "MercadoPago integrated with installments, cards, and local payment methods."
+      },
+      "auth": {
+        "title": "Full Authentication",
+        "description": "Login with email, magic link, phone, and 2FA included."
+      },
+      "i18n": {
+        "title": "Spanish by Default",
+        "description": "Built for Argentina and LatAm from day one."
+      }
+    },
+    "testimonials": {
+      "title": "What our users say",
+      "t1": {
+        "quote": "I launched my SaaS in a week. MercadoPago payments worked from day one.",
+        "name": "María García",
+        "role": "Founder, DataSync"
+      },
+      "t2": {
+        "quote": "Installment support was key for my Argentine clients. Everything ready out of the box.",
+        "name": "Lucas Fernández",
+        "role": "CTO, TaskFlow"
+      },
+      "t3": {
+        "quote": "The admin panel and billing saved me weeks of development. Highly recommended.",
+        "name": "Ana Rodríguez",
+        "role": "Indie Hacker"
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "Can I use this for any type of SaaS?",
+      "a1": "Yes, it's a generic boilerplate. Just add your product logic. Auth, payments, subscriptions, and admin are already set up.",
+      "q2": "Does it work with MercadoPago in Argentina?",
+      "a2": "Yes, it's integrated with MercadoPago for ARS payments, with installment support, credit/debit cards, and secure webhooks.",
+      "q3": "What if I need support in another language?",
+      "a3": "The boilerplate comes with Spanish and English configured via next-intl. You can easily add more languages.",
+      "q4": "Does it include Argentine tax support (IVA, CUIT)?",
+      "a4": "Yes, it includes fields for CUIT, business name, tax status, and fiscal address. IVA breakdown is automatically calculated on payments."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Log in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Log in",
+      "noAccount": "Don't have an account?",
+      "register": "Sign up",
+      "forgotPassword": "Forgot your password?",
+      "magicLink": "Magic link",
+      "magicLinkDescription": "We'll send you an access link to your email. No password needed.",
+      "sendMagicLink": "Send link",
+      "magicLinkSent": "Link sent!",
+      "magicLinkSentDescription": "Check your inbox and click the link to sign in.",
+      "tryAgain": "Send again"
+    },
+    "register": {
+      "title": "Sign up",
+      "fullName": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "login": "Log in"
+    },
+    "resetPassword": {
+      "title": "Reset password",
+      "description": "Enter your email and we'll send you a link to reset your password.",
+      "submit": "Send link",
+      "checkEmailTitle": "Check your email",
+      "checkEmailDescription": "If that email exists in our system, you'll receive a link to reset your password.",
+      "backToLogin": "Back to login"
+    },
+    "updatePassword": {
+      "title": "New password",
+      "description": "Choose a new password for your account.",
+      "newPassword": "New password",
+      "submit": "Update password",
+      "successTitle": "Password updated!",
+      "successDescription": "Your password has been changed successfully. You can now log in.",
+      "goToLogin": "Go to login"
+    },
+    "verifyEmail": {
+      "title": "Verify your email",
+      "description": "We sent you a verification email. Check your inbox (and spam folder) and click the link.",
+      "resend": "Resend email",
+      "resent": "Email resent successfully.",
+      "backToLogin": "Back to login"
+    }
+  },
+  "dashboard": {
+    "welcome": "Welcome!",
+    "overview": "Overview",
+    "recentActivity": "Recent activity",
+    "noActivity": "No recent activity.",
+    "productPlaceholder": "Your product goes here",
+    "productPlaceholderDescription": "This is a placeholder. Replace it with your service or product interface."
+  },
+  "billing": {
+    "title": "Billing",
+    "currentPlan": "Current plan",
+    "changePlan": "Change plan",
+    "cancelSubscription": "Cancel subscription",
+    "pauseSubscription": "Pause subscription",
+    "resumeSubscription": "Resume subscription",
+    "paymentHistory": "Payment history",
+    "noPayments": "No payments recorded.",
+    "upgrade": "Upgrade",
+    "downgrade": "Downgrade"
+  },
+  "pricing": {
+    "title": "Pricing",
+    "subtitle": "Choose the plan that best fits your business.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "currentPlan": "Current plan",
+    "selectPlan": "Select plan",
+    "free": {
+      "name": "Free",
+      "price": "$0",
+      "description": "To get started",
+      "features": ["Basic features", "1 user", "Email support"]
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "To grow",
+      "features": ["All features", "Unlimited users", "Priority support", "Installments available"]
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "description": "To scale",
+      "features": ["Everything in Pro", "Guaranteed SLA", "Dedicated support", "Custom billing"]
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "language": "Language",
+    "timezone": "Timezone",
+    "save": "Save",
+    "saveSuccess": "Saved successfully.",
+    "password": "Password",
+    "newPassword": "New password",
+    "passwordChanged": "Password updated successfully.",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "changeAvatar": "Change avatar",
+    "taxInfo": "Billing information",
+    "businessName": "Business name",
+    "taxCondition": "Tax status",
+    "taxAddress": "Fiscal address",
+    "twoFactor": "Two-factor authentication",
+    "twoFactorDescription": "Add an extra layer of security to your account with an authenticator app (Google Authenticator, Authy, etc).",
+    "enableTwoFactor": "Enable 2FA",
+    "twoFactorEnabled": "2FA enabled successfully.",
+    "twoFactorDisabled": "2FA disabled.",
+    "scanQrCode": "Scan this QR code with your authenticator app and enter the 6-digit code:",
+    "verify": "Verify",
+    "dangerZone": "Danger zone",
+    "deleteAccount": "Delete account",
+    "deleteAccountWarning": "This action is irreversible. Your account, profile, subscriptions, and all your data will be deleted.",
+    "confirmDelete": "Yes, delete my account",
+    "cancel": "Cancel"
+  },
+  "onboarding": {
+    "title": "Getting started",
+    "allDone": "All set! You've completed the setup.",
+    "complete_profile": "Complete your profile",
+    "choose_plan": "Choose a plan",
+    "tax_info": "Add billing information"
+  },
+  "admin": {
+    "nav": {
+      "dashboard": "Admin Panel",
+      "users": "Users",
+      "plans": "Plans",
+      "subscriptions": "Subscriptions",
+      "payments": "Payments",
+      "observability": "Observability"
+    },
+    "title": "Administration",
+    "backToDashboard": "Back to dashboard",
+    "stats": {
+      "totalUsers": "Total users",
+      "activeSubscriptions": "Active subscriptions",
+      "totalRevenue": "Total revenue",
+      "recentPayments": "Payments (30 days)"
+    },
+    "users": {
+      "title": "Users",
+      "name": "Name",
+      "role": "Role",
+      "plan": "Plan",
+      "status": "Status",
+      "since": "Registered",
+      "makeAdmin": "Make admin",
+      "makeUser": "Make user",
+      "impersonate": "Log in as",
+      "noUsers": "No users."
+    },
+    "plans": {
+      "title": "Plans",
+      "create": "Create plan",
+      "edit": "Edit",
+      "id": "ID",
+      "name": "Name",
+      "description": "Description",
+      "price": "Price (ARS centavos)",
+      "interval": "Interval",
+      "installments": "Max installments",
+      "features": "Features (one per line)",
+      "yearlyDiscount": "Yearly discount (%)",
+      "sortOrder": "Sort order",
+      "active": "Active",
+      "inactive": "Inactive",
+      "toggleActive": "Toggle active",
+      "save": "Save",
+      "noPlans": "No plans."
+    },
+    "subscriptions": {
+      "title": "Subscriptions",
+      "user": "User",
+      "plan": "Plan",
+      "status": "Status",
+      "mpId": "MercadoPago ID",
+      "since": "Created",
+      "noSubscriptions": "No subscriptions."
+    },
+    "payments": {
+      "title": "Payments",
+      "user": "User",
+      "amount": "Amount",
+      "status": "Status",
+      "installments": "Installments",
+      "mpId": "MercadoPago ID",
+      "date": "Date",
+      "noPayments": "No payments."
+    },
+    "observability": {
+      "title": "Observability",
+      "totalLogs": "Total logs",
+      "errors": "Errors",
+      "warnings": "Warnings",
+      "last5min": "Last 5 min",
+      "errorsLast5min": "Errors (5 min)",
+      "domainArchitecture": "Domain Architecture",
+      "domainEvents": "Domain Events",
+      "dependencies": "Dependencies",
+      "sagaSteps": "Saga Steps",
+      "logs": "System Logs",
+      "allLevels": "All levels",
+      "searchPlaceholder": "Search logs...",
+      "refresh": "Refresh",
+      "clearLogs": "Clear",
+      "noLogs": "No logs recorded.",
+      "showing": "Showing {count} entries",
+      "showCode": "Show Mermaid code",
+      "hideCode": "Hide code",
+      "copyMermaid": "Copy",
+      "copied": "Copied!",
+      "openInEditor": "Open in Mermaid Live"
+    }
+  }
+}

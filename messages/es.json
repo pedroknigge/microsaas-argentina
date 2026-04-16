@@ -1,0 +1,311 @@
+{
+  "common": {
+    "appName": "MiSaaS",
+    "loading": "Cargando...",
+    "error": "Ocurrió un error",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "back": "Volver",
+    "next": "Siguiente",
+    "confirm": "Confirmar"
+  },
+  "nav": {
+    "home": "Inicio",
+    "pricing": "Precios",
+    "login": "Iniciar sesión",
+    "register": "Crear cuenta",
+    "dashboard": "Panel",
+    "settings": "Configuración",
+    "billing": "Facturación",
+    "logout": "Cerrar sesión"
+  },
+  "landing": {
+    "hero": {
+      "title": "Tu SaaS, listo para Argentina",
+      "subtitle": "Lanzá tu micro-SaaS con pagos en pesos, cuotas con MercadoPago y todo lo que necesitás para el mercado local.",
+      "cta": "Empezar gratis",
+      "secondaryCta": "Ver precios"
+    },
+    "features": {
+      "title": "Todo lo que necesitás",
+      "payments": {
+        "title": "Pagos en ARS",
+        "description": "MercadoPago integrado con cuotas, tarjetas y medios locales."
+      },
+      "auth": {
+        "title": "Autenticación completa",
+        "description": "Login con email, magic link, teléfono y 2FA incluidos."
+      },
+      "i18n": {
+        "title": "Español por defecto",
+        "description": "Pensado para Argentina y LatAm desde el día uno."
+      }
+    },
+    "testimonials": {
+      "title": "Lo que dicen nuestros usuarios",
+      "t1": {
+        "quote": "Lancé mi SaaS en una semana. Los pagos con MercadoPago funcionaron desde el día uno.",
+        "name": "María García",
+        "role": "Fundadora, DataSync"
+      },
+      "t2": {
+        "quote": "La integración con cuotas fue clave para mis clientes en Argentina. Todo listo desde el boilerplate.",
+        "name": "Lucas Fernández",
+        "role": "CTO, TaskFlow"
+      },
+      "t3": {
+        "quote": "El panel admin y la facturación me ahorraron semanas de desarrollo. Muy recomendable.",
+        "name": "Ana Rodríguez",
+        "role": "Indie Hacker"
+      }
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "q1": "¿Puedo usar esto para cualquier tipo de SaaS?",
+      "a1": "Sí, es un boilerplate genérico. Solo tenés que agregar la lógica de tu producto. Auth, pagos, suscripciones y admin ya están listos.",
+      "q2": "¿Funciona con MercadoPago en Argentina?",
+      "a2": "Sí, está integrado con MercadoPago para pagos en pesos argentinos, con soporte de cuotas, tarjetas de crédito/débito y webhooks seguros.",
+      "q3": "¿Qué pasa si necesito soporte en otro idioma?",
+      "a3": "El boilerplate viene con español e inglés configurados usando next-intl. Podés agregar más idiomas fácilmente.",
+      "q4": "¿Incluye facturación para Argentina (IVA, CUIT)?",
+      "a4": "Sí, incluye campos para CUIT, razón social, condición ante el IVA y dirección fiscal. El desglose de IVA se calcula automáticamente en los pagos."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión",
+      "email": "Email",
+      "password": "Contraseña",
+      "submit": "Entrar",
+      "noAccount": "¿No tenés cuenta?",
+      "register": "Crear cuenta",
+      "forgotPassword": "¿Olvidaste tu contraseña?",
+      "magicLink": "Magic link",
+      "magicLinkDescription": "Te enviamos un link de acceso a tu email. Sin contraseña.",
+      "sendMagicLink": "Enviar link",
+      "magicLinkSent": "¡Link enviado!",
+      "magicLinkSentDescription": "Revisá tu casilla de email y hacé click en el link para ingresar.",
+      "tryAgain": "Enviar de nuevo"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "fullName": "Nombre completo",
+      "email": "Email",
+      "password": "Contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "submit": "Registrarme",
+      "hasAccount": "¿Ya tenés cuenta?",
+      "login": "Iniciar sesión"
+    },
+    "resetPassword": {
+      "title": "Recuperar contraseña",
+      "description": "Ingresá tu email y te enviamos un link para cambiar tu contraseña.",
+      "submit": "Enviar link",
+      "checkEmailTitle": "Revisá tu email",
+      "checkEmailDescription": "Si el email existe en nuestro sistema, vas a recibir un link para cambiar tu contraseña.",
+      "backToLogin": "Volver a iniciar sesión"
+    },
+    "updatePassword": {
+      "title": "Nueva contraseña",
+      "description": "Elegí una nueva contraseña para tu cuenta.",
+      "newPassword": "Nueva contraseña",
+      "submit": "Cambiar contraseña",
+      "successTitle": "¡Contraseña actualizada!",
+      "successDescription": "Tu contraseña fue cambiada exitosamente. Ya podés iniciar sesión.",
+      "goToLogin": "Ir a iniciar sesión"
+    },
+    "verifyEmail": {
+      "title": "Verificá tu email",
+      "description": "Te enviamos un email de verificación. Revisá tu casilla (y la carpeta de spam) y hacé click en el link.",
+      "resend": "Reenviar email",
+      "resent": "Email reenviado correctamente.",
+      "backToLogin": "Volver a iniciar sesión"
+    }
+  },
+  "dashboard": {
+    "welcome": "¡Bienvenido!",
+    "overview": "Resumen",
+    "recentActivity": "Actividad reciente",
+    "noActivity": "No hay actividad reciente.",
+    "productPlaceholder": "Tu producto va acá",
+    "productPlaceholderDescription": "Este es un placeholder. Reemplazalo con la interfaz de tu servicio o producto."
+  },
+  "billing": {
+    "title": "Facturación",
+    "currentPlan": "Plan actual",
+    "changePlan": "Cambiar plan",
+    "cancelSubscription": "Cancelar suscripción",
+    "pauseSubscription": "Pausar suscripción",
+    "resumeSubscription": "Reanudar suscripción",
+    "paymentHistory": "Historial de pagos",
+    "noPayments": "No hay pagos registrados.",
+    "upgrade": "Mejorar plan",
+    "downgrade": "Bajar plan"
+  },
+  "pricing": {
+    "title": "Precios",
+    "subtitle": "Elegí el plan que mejor se adapte a tu negocio.",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "currentPlan": "Plan actual",
+    "selectPlan": "Elegir plan",
+    "free": {
+      "name": "Gratis",
+      "price": "$0",
+      "description": "Para empezar",
+      "features": ["Funciones básicas", "1 usuario", "Soporte por email"]
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "Para crecer",
+      "features": [
+        "Todas las funciones",
+        "Usuarios ilimitados",
+        "Soporte prioritario",
+        "Cuotas disponibles"
+      ]
+    },
+    "enterprise": {
+      "name": "Empresa",
+      "description": "Para escalar",
+      "features": [
+        "Todo lo de Pro",
+        "SLA garantizado",
+        "Soporte dedicado",
+        "Facturación personalizada"
+      ]
+    }
+  },
+  "settings": {
+    "title": "Configuración",
+    "profile": "Perfil",
+    "preferences": "Preferencias",
+    "language": "Idioma",
+    "timezone": "Zona horaria",
+    "save": "Guardar",
+    "saveSuccess": "Guardado correctamente.",
+    "password": "Contraseña",
+    "newPassword": "Nueva contraseña",
+    "passwordChanged": "Contraseña actualizada correctamente.",
+    "fullName": "Nombre completo",
+    "phone": "Teléfono",
+    "changeAvatar": "Cambiar avatar",
+    "taxInfo": "Datos de facturación",
+    "businessName": "Razón social",
+    "taxCondition": "Condición ante el IVA",
+    "taxAddress": "Dirección fiscal",
+    "twoFactor": "Autenticación de dos factores",
+    "twoFactorDescription": "Agregá una capa extra de seguridad a tu cuenta con una app de autenticación (Google Authenticator, Authy, etc).",
+    "enableTwoFactor": "Activar 2FA",
+    "twoFactorEnabled": "2FA activado correctamente.",
+    "twoFactorDisabled": "2FA desactivado.",
+    "scanQrCode": "Escaneá este código QR con tu app de autenticación e ingresá el código de 6 dígitos:",
+    "verify": "Verificar",
+    "dangerZone": "Zona peligrosa",
+    "deleteAccount": "Eliminar cuenta",
+    "deleteAccountWarning": "Esta acción es irreversible. Se eliminará tu cuenta, perfil, suscripciones y todos tus datos.",
+    "confirmDelete": "Sí, eliminar mi cuenta",
+    "cancel": "Cancelar"
+  },
+  "onboarding": {
+    "title": "Primeros pasos",
+    "allDone": "¡Todo listo! Ya configuraste todo lo necesario.",
+    "complete_profile": "Completar tu perfil",
+    "choose_plan": "Elegir un plan",
+    "tax_info": "Cargar datos de facturación"
+  },
+  "admin": {
+    "nav": {
+      "dashboard": "Panel Admin",
+      "users": "Usuarios",
+      "plans": "Planes",
+      "subscriptions": "Suscripciones",
+      "payments": "Pagos",
+      "observability": "Observabilidad"
+    },
+    "title": "Administración",
+    "backToDashboard": "Volver al panel",
+    "stats": {
+      "totalUsers": "Usuarios totales",
+      "activeSubscriptions": "Suscripciones activas",
+      "totalRevenue": "Ingresos totales",
+      "recentPayments": "Pagos (30 días)"
+    },
+    "users": {
+      "title": "Usuarios",
+      "name": "Nombre",
+      "role": "Rol",
+      "plan": "Plan",
+      "status": "Estado",
+      "since": "Registrado",
+      "makeAdmin": "Hacer admin",
+      "makeUser": "Hacer usuario",
+      "impersonate": "Ingresar como",
+      "noUsers": "No hay usuarios."
+    },
+    "plans": {
+      "title": "Planes",
+      "create": "Crear plan",
+      "edit": "Editar",
+      "id": "ID",
+      "name": "Nombre",
+      "description": "Descripción",
+      "price": "Precio (centavos ARS)",
+      "interval": "Intervalo",
+      "installments": "Cuotas máx.",
+      "features": "Características (una por línea)",
+      "yearlyDiscount": "Descuento anual (%)",
+      "sortOrder": "Orden",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "toggleActive": "Activar/Desactivar",
+      "save": "Guardar",
+      "noPlans": "No hay planes."
+    },
+    "subscriptions": {
+      "title": "Suscripciones",
+      "user": "Usuario",
+      "plan": "Plan",
+      "status": "Estado",
+      "mpId": "ID MercadoPago",
+      "since": "Creada",
+      "noSubscriptions": "No hay suscripciones."
+    },
+    "payments": {
+      "title": "Pagos",
+      "user": "Usuario",
+      "amount": "Monto",
+      "status": "Estado",
+      "installments": "Cuotas",
+      "mpId": "ID MercadoPago",
+      "date": "Fecha",
+      "noPayments": "No hay pagos."
+    },
+    "observability": {
+      "title": "Observabilidad",
+      "totalLogs": "Total logs",
+      "errors": "Errores",
+      "warnings": "Warnings",
+      "last5min": "Últimos 5 min",
+      "errorsLast5min": "Errores (5 min)",
+      "domainArchitecture": "Arquitectura de dominio",
+      "domainEvents": "Eventos de dominio",
+      "dependencies": "Dependencias",
+      "sagaSteps": "Pasos de saga",
+      "logs": "Logs del sistema",
+      "allLevels": "Todos los niveles",
+      "searchPlaceholder": "Buscar en logs...",
+      "refresh": "Actualizar",
+      "clearLogs": "Limpiar",
+      "noLogs": "No hay logs registrados.",
+      "showing": "Mostrando {count} entradas",
+      "showCode": "Ver código Mermaid",
+      "hideCode": "Ocultar código",
+      "copyMermaid": "Copiar",
+      "copied": "¡Copiado!",
+      "openInEditor": "Abrir en Mermaid Live"
+    }
+  }
+}
