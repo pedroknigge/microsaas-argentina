@@ -289,3 +289,30 @@ export async function getMFAFactors(): Promise<
   if (error) return { success: false, error: error.message };
   return { success: true, data: { totp: data.totp || [] } };
 }
+
+// ── MFA Challenge (post-login) ─────────────────────────
+export async function challengeMFA(
+  formData: FormData
+): Promise<ActionResult & { redirectTo?: string }> {
+  const code = formData.get("code") as string;
+  const redirectTo = (formData.get("redirectTo") as string) || "/inicio";
+  if (!code) return { success: false, error: "Código requerido" };
+
+  const supabase = await createClient();
+  const { data: factors } = await supabase.auth.mfa.listFactors();
+  const factor = factors?.totp?.[0];
+  if (!factor) return { success: false, error: "No hay factor 2FA configurado" };
+
+  const challenge = await supabase.auth.mfa.challenge({ factorId: factor.id });
+  if (challenge.error) return { success: false, error: challenge.error.message };
+
+  const { error } = await supabase.auth.mfa.verify({
+    factorId: factor.id,
+    challengeId: challenge.data.id,
+    code,
+  });
+  if (error) return { success: false, error: error.message };
+
+  logger.info("MFA challenge passed");
+  return { success: true, data: undefined, redirectTo };
+}

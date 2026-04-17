@@ -9,10 +9,10 @@
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
-    "db:migrate": "drizzle-kit migrate",
+    "db:migrate": "node scripts/migrate.js",
+    "setup:storage": "node scripts/setup-storage.js",
     "db:studio": "drizzle-kit studio",
     "db:seed": "npx tsx scripts/seed.ts",
-    "db:migrate": "node scripts/migrate.js",
     "setup": "bash scripts/setup.sh",
     "validate-env": "node scripts/validate-env.js",
     "prepare": "husky",
@@ -32,6 +32,7 @@
     ]
   },
   "dependencies": {
+    "@react-pdf/renderer": "^4.5.1",
     "@supabase/ssr": "^0.10.2",
     "@supabase/supabase-js": "^2.103.2",
     "class-variance-authority": "^0.7.1",

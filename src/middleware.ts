@@ -107,6 +107,18 @@ export async function middleware(request: NextRequest) {
     return createRedirect(`/login?redirect=${pathname}`, request, intlResponse);
   }
 
+  // 4b. MFA challenge gate — if user enrolled MFA and hasn't passed challenge this session
+  if (user && isProtectedPath(pathname) && !pathname.includes("/login/2fa")) {
+    try {
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aal && aal.currentLevel === "aal1" && aal.nextLevel === "aal2") {
+        return createRedirect(`/login/2fa?redirect=${pathname}`, request, intlResponse);
+      }
+    } catch {
+      // ignore — user simply has no factors
+    }
+  }
+
   // 5. Admin routes
   if (isAdminPath(pathname) && user) {
     const { data: profile } = await supabase

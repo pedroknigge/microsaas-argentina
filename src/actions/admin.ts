@@ -1,7 +1,7 @@
 "use server";
 
 import { db } from "@/db";
-import { profiles, plans, subscriptions, payments } from "@/db/schema";
+import { profiles, plans, subscriptions, payments, webhookEvents } from "@/db/schema";
 import { eq, desc, sql, count } from "drizzle-orm";
 import { requireAdmin } from "@/lib/admin";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -236,11 +236,25 @@ export interface AdminPayment {
   createdAt: Date;
 }
 
-export async function listPaymentsAdmin(): Promise<ActionResult<AdminPayment[]>> {
+export interface AdminPaymentsOptions {
+  page?: number;
+  pageSize?: number;
+  status?: "pending" | "approved" | "rejected" | "refunded" | "in_process";
+}
+
+export async function listPaymentsAdmin(
+  opts: AdminPaymentsOptions = {}
+): Promise<ActionResult<{ rows: AdminPayment[]; total: number; page: number; pageSize: number }>> {
   const admin = await requireAdmin();
   if (admin.error) return { success: false, error: admin.error };
 
-  const rows = await db
+  const page = Math.max(1, opts.page ?? 1);
+  const pageSize = Math.min(200, Math.max(1, opts.pageSize ?? 50));
+  const offset = (page - 1) * pageSize;
+
+  const where = opts.status ? eq(payments.status, opts.status) : undefined;
+
+  const rowsQuery = db
     .select({
       id: payments.id,
       userId: payments.userId,
@@ -254,9 +268,219 @@ export async function listPaymentsAdmin(): Promise<ActionResult<AdminPayment[]>>
     })
     .from(payments)
     .leftJoin(profiles, eq(payments.userId, profiles.id))
-    .orderBy(desc(payments.createdAt));
+    .orderBy(desc(payments.createdAt))
+    .limit(pageSize)
+    .offset(offset);
+
+  const totalQuery = db.select({ value: count() }).from(payments);
+
+  const [rows, [totalRow]] = await Promise.all([
+    where ? rowsQuery.where(where) : rowsQuery,
+    where ? totalQuery.where(where) : totalQuery,
+  ]);
+
+  return { success: true, data: { rows, total: totalRow.value, page, pageSize } };
+}
+
+// ── Suspend / Refund / Override ────────────────────
+
+export async function suspendUser(userId: string, reason?: string): Promise<ActionResult> {
+  const admin = await requireAdmin();
+  if (admin.error) return { success: false, error: admin.error };
+  if (userId === admin.userId) {
+    return { success: false, error: "No podés suspenderte a vos mismo" };
+  }
+
+  const adminClient = createAdminClient();
+  const { error } = await adminClient.auth.admin.updateUserById(userId, {
+    ban_duration: "876000h", // ~100 years
+  });
+  if (error) return { success: false, error: error.message };
+
+  // Pause any active subscription
+  await db
+    .update(subscriptions)
+    .set({ status: "paused", updatedAt: new Date() })
+    .where(eq(subscriptions.userId, userId));
+
+  logger.warn("Admin suspended user", { adminId: admin.userId, userId, reason });
+  return { success: true, data: undefined };
+}
+
+export async function unsuspendUser(userId: string): Promise<ActionResult> {
+  const admin = await requireAdmin();
+  if (admin.error) return { success: false, error: admin.error };
+
+  const adminClient = createAdminClient();
+  const { error } = await adminClient.auth.admin.updateUserById(userId, {
+    ban_duration: "none",
+  });
+  if (error) return { success: false, error: error.message };
+
+  logger.info("Admin unsuspended user", { adminId: admin.userId, userId });
+  return { success: true, data: undefined };
+}
+
+export async function refundPaymentAction(
+  paymentId: string
+): Promise<ActionResult<{ refundId: number }>> {
+  const admin = await requireAdmin();
+  if (admin.error) return { success: false, error: admin.error };
+
+  const [row] = await db.select().from(payments).where(eq(payments.id, paymentId)).limit(1);
+  if (!row) return { success: false, error: "Pago no encontrado" };
+  if (!row.mpPaymentId) return { success: false, error: "Pago sin ID de MercadoPago" };
+  if (row.status === "refunded") return { success: false, error: "Pago ya reembolsado" };
+
+  try {
+    const { refundPayment } = await import("@/lib/mercadopago/refunds");
+    const refund = await refundPayment(row.mpPaymentId);
+
+    await db.update(payments).set({ status: "refunded" }).where(eq(payments.id, paymentId));
+
+    logger.info("Payment refunded by admin", {
+      adminId: admin.userId,
+      paymentId,
+      mpPaymentId: row.mpPaymentId,
+      refundId: refund.id,
+    });
+    return { success: true, data: { refundId: refund.id } };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    logger.error("Refund failed", { paymentId, error: message });
+    return { success: false, error: message };
+  }
+}
+
+export async function overrideSubscriptionStatus(
+  subscriptionId: string,
+  newStatus: "active" | "paused" | "cancelled" | "pending" | "expired"
+): Promise<ActionResult> {
+  const admin = await requireAdmin();
+  if (admin.error) return { success: false, error: admin.error };
+
+  await db
+    .update(subscriptions)
+    .set({
+      status: newStatus,
+      ...(newStatus === "cancelled" ? { cancelledAt: new Date() } : {}),
+      updatedAt: new Date(),
+    })
+    .where(eq(subscriptions.id, subscriptionId));
+
+  logger.warn("Admin overrode subscription status", {
+    adminId: admin.userId,
+    subscriptionId,
+    newStatus,
+  });
+  return { success: true, data: undefined };
+}
+
+// ── Webhook Events (DLQ) ───────────────────────────
+
+export interface AdminWebhookEvent {
+  id: string;
+  provider: string;
+  eventType: string;
+  providerEventId: string;
+  correlationId: string;
+  status: string;
+  attempts: string;
+  lastError: string | null;
+  processedAt: Date | null;
+  createdAt: Date;
+}
+
+export async function listFailedWebhooks(): Promise<ActionResult<AdminWebhookEvent[]>> {
+  const admin = await requireAdmin();
+  if (admin.error) return { success: false, error: admin.error };
+
+  const rows = await db
+    .select()
+    .from(webhookEvents)
+    .where(eq(webhookEvents.status, "failed"))
+    .orderBy(desc(webhookEvents.createdAt))
+    .limit(100);
 
   return { success: true, data: rows };
+}
+
+export async function replayWebhook(eventId: string): Promise<ActionResult> {
+  const admin = await requireAdmin();
+  if (admin.error) return { success: false, error: admin.error };
+
+  const [event] = await db
+    .select()
+    .from(webhookEvents)
+    .where(eq(webhookEvents.id, eventId))
+    .limit(1);
+  if (!event) return { success: false, error: "Evento no encontrado" };
+
+  const attempts = (parseInt(event.attempts, 10) || 0) + 1;
+
+  try {
+    const { getPaymentDetails } = await import("@/lib/mercadopago/webhook");
+    const { runPaymentActivationSaga } = await import("@/domain/sagas/subscription-lifecycle");
+
+    if (event.eventType === "payment") {
+      const payload = event.payload as { data?: { id?: string | number } };
+      const dataId = payload?.data?.id?.toString();
+      if (!dataId) throw new Error("Payload sin data.id");
+
+      const details = await getPaymentDetails(dataId);
+      if (!details) throw new Error("Pago no encontrado en MP");
+
+      const metadata = details.metadata || {};
+      const userId = metadata.user_id;
+      if (!userId) throw new Error("Metadata sin user_id");
+
+      const IVA_RATE = 0.21;
+      const amount = Math.round((details.transaction_amount || 0) * 100);
+      const netAmount = Math.round(amount / (1 + IVA_RATE));
+
+      const result = await runPaymentActivationSaga(
+        {
+          userId,
+          planId: metadata.plan_id || "",
+          mpPaymentId: dataId,
+          amount,
+          netAmount,
+          ivaAmount: amount - netAmount,
+          installments: details.installments || 1,
+          status: details.status as "pending" | "approved" | "rejected" | "refunded" | "in_process",
+          paymentMethodId: details.payment_method_id || null,
+          rawData: details,
+          payerEmail: details.payer?.email,
+        },
+        event.correlationId
+      );
+      if (!result.ok) throw new Error(result.error || "Saga falló");
+    }
+
+    await db
+      .update(webhookEvents)
+      .set({
+        status: "processed",
+        attempts: attempts.toString(),
+        processedAt: new Date(),
+        lastError: null,
+      })
+      .where(eq(webhookEvents.id, eventId));
+
+    logger.info("Webhook replayed successfully", {
+      eventId,
+      adminId: admin.userId,
+      correlationId: event.correlationId,
+    });
+    return { success: true, data: undefined };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    await db
+      .update(webhookEvents)
+      .set({ attempts: attempts.toString(), lastError: message })
+      .where(eq(webhookEvents.id, eventId));
+    return { success: false, error: message };
+  }
 }
 
 // ── Cleanup Orphaned Profiles ──────────────────────

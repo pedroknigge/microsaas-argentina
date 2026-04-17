@@ -19,5 +19,7 @@ export const payments = pgTable("payments", {
   installments: integer("installments").default(1),
   paymentMethodId: text("payment_method_id"),
   mpRawData: jsonb("mp_raw_data"),
+  invoiceUrl: text("invoice_url"),
+  invoiceNumber: text("invoice_number"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });

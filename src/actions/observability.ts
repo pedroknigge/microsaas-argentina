@@ -74,9 +74,9 @@ export async function getDomainArchitecture(): Promise<
   }));
 
   const dependencies = Object.values(DependencyKeys);
-  const sagaSteps = Object.values(SUBSCRIPTION_SAGA_STEPS).map((s) => ({
-    name: s.name,
-    trigger: s.trigger,
+  const sagaSteps = Object.values(SUBSCRIPTION_SAGA_STEPS).map((name) => ({
+    name,
+    trigger: name,
   }));
 
   const mermaid = generateDomainMermaid(events);

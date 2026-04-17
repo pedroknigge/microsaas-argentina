@@ -9,6 +9,8 @@ import {
   SubscriptionCancelledEmail,
   getSubscriptionCancelledSubject,
 } from "./templates/subscription-cancelled";
+import { PaymentFailedEmail, getPaymentFailedSubject } from "./templates/payment-failed";
+import { TrialExpiringEmail, getTrialExpiringSubject } from "./templates/trial-expiring";
 import { logger } from "@/lib/logger";
 
 const from = process.env.RESEND_FROM_EMAIL || "noreply@misaas.com";
@@ -111,4 +113,53 @@ export async function sendSubscriptionCancelled(
     throw error;
   }
   logger.info("Subscription cancelled email sent", { to: opts.to });
+}
+
+// ── Payment Failed ─────────────────────────────────────
+export async function sendPaymentFailed(
+  opts: SendOptions & { fullName?: string; planName: string; reason?: string; retryUrl: string }
+) {
+  const locale = opts.locale || "es";
+  const resend = getResend();
+  const { error } = await resend.emails.send({
+    from,
+    to: opts.to,
+    subject: getPaymentFailedSubject(locale),
+    react: PaymentFailedEmail({
+      fullName: opts.fullName,
+      planName: opts.planName,
+      reason: opts.reason,
+      retryUrl: opts.retryUrl,
+      locale,
+    }),
+  });
+  if (error) {
+    logger.error("Failed to send payment-failed email", { to: opts.to, error: error.message });
+    throw error;
+  }
+  logger.info("Payment failed email sent", { to: opts.to });
+}
+
+// ── Trial Expiring ─────────────────────────────────────
+export async function sendTrialExpiring(
+  opts: SendOptions & { fullName?: string; daysLeft: number; upgradeUrl: string }
+) {
+  const locale = opts.locale || "es";
+  const resend = getResend();
+  const { error } = await resend.emails.send({
+    from,
+    to: opts.to,
+    subject: getTrialExpiringSubject(locale),
+    react: TrialExpiringEmail({
+      fullName: opts.fullName,
+      daysLeft: opts.daysLeft,
+      upgradeUrl: opts.upgradeUrl,
+      locale,
+    }),
+  });
+  if (error) {
+    logger.error("Failed to send trial-expiring email", { to: opts.to, error: error.message });
+    throw error;
+  }
+  logger.info("Trial expiring email sent", { to: opts.to });
 }

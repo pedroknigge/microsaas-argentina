@@ -117,6 +117,29 @@ async function migrate() {
   await addColumnIfMissing("profiles", "direccion_fiscal", "TEXT");
   await addColumnIfMissing("payments", "net_amount", "INTEGER");
   await addColumnIfMissing("payments", "iva_amount", "INTEGER");
+  await addColumnIfMissing("payments", "invoice_url", "TEXT");
+  await addColumnIfMissing("payments", "invoice_number", "TEXT");
+
+  // ── Table: webhook_events ───────────────────────────
+  await sql`
+    CREATE TABLE IF NOT EXISTS webhook_events (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      provider TEXT NOT NULL,
+      event_type TEXT NOT NULL,
+      provider_event_id TEXT NOT NULL UNIQUE,
+      correlation_id TEXT NOT NULL,
+      payload JSONB NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      attempts TEXT NOT NULL DEFAULT '0',
+      last_error TEXT,
+      processed_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `;
+  await sql`CREATE INDEX IF NOT EXISTS idx_webhook_events_status ON webhook_events(status)`;
+  await sql`CREATE INDEX IF NOT EXISTS idx_webhook_events_created_at ON webhook_events(created_at DESC)`;
+  await sql`ALTER TABLE webhook_events ENABLE ROW LEVEL SECURITY`;
+  console.log("  ✅ webhook_events");
 
   // ── RLS Policies ────────────────────────────────────
   console.log("\n  Configurando RLS...");
@@ -157,6 +180,27 @@ async function migrate() {
       table: "payments",
       cmd: "SELECT",
       using: "auth.uid() = user_id",
+    },
+    {
+      name: "Admins can read all profiles",
+      table: "profiles",
+      cmd: "SELECT",
+      using:
+        "EXISTS (SELECT 1 FROM profiles p WHERE p.id = auth.uid() AND p.role = 'admin')",
+    },
+    {
+      name: "Admins can read all subscriptions",
+      table: "subscriptions",
+      cmd: "SELECT",
+      using:
+        "EXISTS (SELECT 1 FROM profiles p WHERE p.id = auth.uid() AND p.role = 'admin')",
+    },
+    {
+      name: "Admins can read all payments",
+      table: "payments",
+      cmd: "SELECT",
+      using:
+        "EXISTS (SELECT 1 FROM profiles p WHERE p.id = auth.uid() AND p.role = 'admin')",
     },
   ];
 

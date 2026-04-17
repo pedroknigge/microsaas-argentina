@@ -58,9 +58,12 @@ export default async function AdminPaymentsPage() {
       <h1 className="text-2xl font-bold">{t("title")}</h1>
       <DataTable
         columns={columns}
-        data={result.data as unknown as Record<string, unknown>[]}
+        data={result.data.rows as unknown as Record<string, unknown>[]}
         emptyMessage={t("noPayments")}
       />
+      <p className="text-muted-foreground text-sm">
+        {result.data.rows.length} / {result.data.total}
+      </p>
     </div>
   );
 }
